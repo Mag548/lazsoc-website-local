@@ -115,7 +115,7 @@ function useEditorialMotion(root, reduced) {
         yPercent: 10, ease: 'none',
         scrollTrigger: { trigger: '.we-hero', start: 'top top', end: 'bottom top', scrub: true },
       });
-      for (const group of ['.we-heading', '.we-grid', '.we-ending']) {
+      for (const group of ['.we-heading', '.we-grid']) {
         gsap.utils.toArray(group).forEach(element => {
           gsap.from(element.children, {
             y: 28, opacity: 0, duration: .8, stagger: .12, ease: 'power3.out',
@@ -209,10 +209,6 @@ export default function WaterlooEdit() {
             <figcaption><small>0{i + 1}</small>{name}</figcaption>
           </figure>)}
         </div>
-      </section>
-      <section className="we-ending section-padding">
-        <span>Four years.</span><span>Countless memories.</span><em>One Waterloo.</em>
-        <p>Live, Love, LazSoc.</p>
       </section>
       <aside className="we-credits section-padding">
         <a href="https://commons.wikimedia.org/wiki/File:Uptown_Waterloo_Ontario.JPG">Uptown Waterloo by Giligone</a>
