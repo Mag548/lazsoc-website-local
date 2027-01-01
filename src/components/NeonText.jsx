@@ -1507,6 +1507,20 @@ const strikeBeats = delay => {
   ];
 };
 
+function relightFallback(event) {
+  const group = event.currentTarget;
+  if (event.pointerType === 'touch' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (group.getAnimations().some(animation => animation.playState === 'running')) return;
+  group.animate([
+    { opacity: 0.18, strokeDasharray: '1 0' },
+    { opacity: 1, strokeDasharray: '4 9' },
+    { opacity: 0.25, strokeDasharray: '4 9' },
+    { opacity: 1, strokeDasharray: '7 6' },
+    { opacity: 0.5, strokeDasharray: '9 4' },
+    { opacity: 1, strokeDasharray: '13 0' }
+  ], 550);
+}
+
 const stutterBeats = count =>
   Array.from({ length: count }, () => [
     { time: 0.03 + Math.random() * 0.06, level: Math.random() * 0.3, steady: 0.6 },
@@ -2096,6 +2110,7 @@ const createSign = (canvas, first, onFail) => {
     wake();
   };
 
+  let hovered = -1;
   const nearest = (x, y) => {
     if (!mesh) return -1;
     const px = x * half[0];
@@ -2138,6 +2153,18 @@ const createSign = (canvas, first, onFail) => {
       if (inside) {
         pointer.x = x;
         pointer.y = y;
+      }
+      if (look.tubes === 'lazsoc' && !calm.matches) {
+        const next = inside ? nearest(x, y) : -1;
+        const letter = letters[next];
+        // Replay the tube ignition once per entry, without interrupting startup.
+        if (next !== hovered && letter?.lit && !letter.beats.length) {
+          letter.beats = strikeBeats(0.08);
+          letter.warmth = 0;
+          wake();
+        }
+        hovered = next;
+        if (!look.interactive) return;
       }
       pointer.goal = inside ? 1 : 0;
       wake();
@@ -2269,7 +2296,9 @@ const NeonText = ({
       const box = root.getBoundingClientRect();
       return [((event.clientX - box.left) / box.width) * 2 - 1, 1 - ((event.clientY - box.top) / box.height) * 2];
     };
-    const move = event => sign?.point(...place(event), true);
+    const move = event => {
+      if (event.pointerType !== 'touch' || lookRef.current.interactive) sign?.point(...place(event), true);
+    };
     const leave = () => sign?.point(0, 0, false);
     const press = event => {
       if (lookRef.current.clickable) sign?.zap(...place(event));
@@ -2339,7 +2368,8 @@ const NeonText = ({
         <svg aria-hidden="true" className="neon-text__fallback" viewBox="-75 -45 531 194"
           fill="none" strokeLinecap="round" strokeLinejoin="round">
           {signPaths.map((paths, i) => (
-            <g key={i} style={{ animationDelay: `${introDelay + 0.25 + i * 0.16}s` }}>
+            <g key={i} onPointerEnter={relightFallback} style={{ animationDelay: `${introDelay + 0.25 + i * 0.16}s` }}>
+              <path d={paths.join(' ')} fill="transparent" stroke="transparent" strokeWidth="34" strokeDasharray="none" />
               <path d={paths.join(' ')} stroke={palette[0]} strokeWidth="7.4" />
               <path d={paths.join(' ')} stroke="#fff8db" strokeWidth="4" />
             </g>
