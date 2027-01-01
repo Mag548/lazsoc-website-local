@@ -22,7 +22,7 @@ function coverFrame(width, height) {
   };
 }
 
-export default function Hero({ reducedMotion }) {
+export default function Hero({ reducedMotion, lenis }) {
   const root = useRef(null);
   const stage = useRef(null);
   const photo = useRef(null);
@@ -74,11 +74,20 @@ export default function Hero({ reducedMotion }) {
       journey
         .to(photo.current, { scale: 1.15, filter: 'brightness(.61) saturate(.70)', duration: 1 }, 0)
         .to(lead.current, { yPercent: -12, opacity: 0.18, duration: 0.48 }, 0.26)
-        .to('.hero__scroll', { opacity: 0, duration: 0.2 }, 0)
+        .to('.hero__scroll', { autoAlpha: 0, duration: 0.2 }, 0)
         .to('.hero__handoff', { opacity: 1, y: 0, duration: 0.2 }, 0.75);
     }, root);
     return () => ctx.revert();
   }, [reducedMotion]);
+
+  function discover(event) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const target = document.getElementById('about');
+    target.focus({ preventScroll: true });
+    if (lenis.current) lenis.current.scrollTo(target);
+    else target.scrollIntoView({ behavior: reducedMotion ? 'instant' : 'smooth' });
+  }
 
   return (
     <section className="hero" id="top" ref={root} aria-label="LazSoc introduction">
@@ -119,10 +128,10 @@ export default function Hero({ reducedMotion }) {
               </span>
             </span>
           </h1>
-          <div className="hero__intro" ref={kicker}><span>Built on ambition.</span><span>Powered by community.</span></div>
+          <div className="hero__intro" ref={kicker}><span>Creating Canada’s best</span><span>business school community.</span></div>
         </div>
-        <div className="hero__scroll"><span>SCROLL TO EXPLORE</span><div className="hero__scroll-mark"><div /></div><span>01 — 04</span></div>
-        <div className="hero__handoff" aria-hidden="true"><span>ONE COMMUNITY.</span><strong>ENDLESS POSSIBILITY.</strong></div>
+        <a className="hero__scroll" href="#about" onClick={discover} aria-label="Discover LazSoc"><span>DISCOVER LAZSOC</span><span className="hero__scroll-mark" aria-hidden="true"><i /></span></a>
+        <div className="hero__handoff" aria-hidden="true"><span>MORE THAN A DEGREE.</span><strong>A community.</strong></div>
         <span className="hero__photo-credit">LAZARIDIS HALL / WATERLOO, ON</span>
       </div>
     </section>

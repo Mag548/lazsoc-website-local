@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react';
+import { photos } from '../data/homepage';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -11,7 +12,6 @@ gsap.registerPlugin(ScrollTrigger);
  */
 export default function FilmChapter({ reducedMotion }) {
   const section = useRef(null);
-  const stage = useRef(null);
   const video = useRef(null);
   const progress = useRef(null);
   const picture = useRef(null);
@@ -19,14 +19,12 @@ export default function FilmChapter({ reducedMotion }) {
   const [videoFailed, setVideoFailed] = useState(false);
 
   useLayoutEffect(() => {
-    if (reducedMotion || !section.current || !stage.current) return;
+    if (reducedMotion || !section.current) return;
     const ctx = gsap.context(() => {
       const trigger = ScrollTrigger.create({
         trigger: section.current,
-        start: 'top top',
-        end: '+=190%',
-        pin: stage.current,
-        anticipatePin: 1,
+        start: 'top bottom',
+        end: 'bottom top',
         invalidateOnRefresh: true,
         onUpdate: ({ progress: p }) => {
           if (progress.current) progress.current.style.transform = `scaleX(${Math.max(0.012, p)})`;
@@ -48,19 +46,19 @@ export default function FilmChapter({ reducedMotion }) {
 
   return (
     <section className="film" id="experience" ref={section} aria-label="Lazaridis experience film">
-      <div className="film__stage" ref={stage}>
-        <div className="film__picture" ref={picture} aria-hidden="true" />
+      <div className="film__stage">
+        <div className="film__picture" ref={picture} aria-hidden="true"><img {...photos.hall} sizes="100vw" loading="lazy" /></div>
         <video ref={video} className={`film__video${hasVideo && !videoFailed ? ' film__video--ready' : ''}`} muted playsInline preload="auto" onLoadedMetadata={() => { setHasVideo(true); ScrollTrigger.refresh(); }} onError={() => setVideoFailed(true)} aria-label="Campus footage scrubbed by scrolling">
           <source src="/media/laz-tour.mp4" type="video/mp4" />
         </video>
         <div className="film__veil" />
-        <div className="film__topline"><span>CHAPTER 02 / LIFE AT LAZ</span><span>{hasVideo && !videoFailed ? 'SCROLL TO PLAY' : 'SCROLL THROUGH THE STORY'}</span></div>
+        <div className="film__topline"><span>THE LAZARIDIS EXPERIENCE</span><span>{hasVideo && !videoFailed ? 'SCROLL TO PLAY' : 'SCROLL THROUGH THE STORY'}</span></div>
         <div className="film__content">
           <span className="section-kicker section-kicker--light">/ LIVE. LEARN. LEAD.</span>
-          <h2>More than<br /><em>a building.</em></h2>
+          <h2>This is<br /><em>life at Laz.</em></h2>
           <p>It’s the conversations between classes. The teams that become friends. The opportunities you didn’t know existed.</p>
         </div>
-        <div className="film__bottom"><span>LAZARIDIS HALL · WATERLOO, ON</span><span>{hasVideo && !videoFailed ? 'A FILM CONTROLLED BY YOU' : 'REPLACE /media/laz-tour.mp4 TO ENABLE VIDEO'}</span></div>
+        <div className="film__bottom"><span>LAZARIDIS HALL · WATERLOO, ON</span><span>{hasVideo && !videoFailed ? 'A FILM CONTROLLED BY YOU' : 'WILFRID LAURIER UNIVERSITY'}</span></div>
         <div className="film__progress"><div ref={progress} /></div>
       </div>
     </section>
