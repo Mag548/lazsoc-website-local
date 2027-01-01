@@ -1,0 +1,55 @@
+.category {
+  padding: var(--header-height) 0 8vh;
+  background: var(--cream);
+  color: var(--ink);
+}
+.category-banner {
+  padding: clamp(58px, 7vw, 120px) 8vw;
+  color: #fff;
+  background: linear-gradient(100deg, #0c1017 6%, #0c1017ed 35%, #0c101746 100%),
+    url('/media/laz-hero.jpg') center 42% / cover;
+}
+.category-banner .section-kicker { text-transform: uppercase; }
+.category-banner h1 {
+  font: 700 clamp(46px, 9vw, 154px)/1.06 Manrope, sans-serif;
+  letter-spacing: -.08em;
+  margin: 24px 0;
+}
+.category-banner em { color: var(--gold); }
+.category-banner p {
+  max-width: min(490px, 60vw);
+  line-height: 1.6;
+  font-size: clamp(16px, 1.4vw, 22px);
+  margin: 0;
+  color: var(--cream);
+}
+.category-topic {
+  margin: 0 8vw;
+  padding: clamp(50px, 6vw, 100px) 0;
+  display: grid;
+  grid-template-columns: 6% 42% 1fr;
+  gap: 3%;
+  border-bottom: 1px solid #10151d33;
+}
+.category-topic > span { color: #846632; font: italic clamp(23px, 2.4vw, 40px) Georgia, serif; }
+.category-topic h2 {
+  font: 700 clamp(32px, 3.7vw, 68px)/1.1 Manrope, sans-serif;
+  letter-spacing: -.06em;
+  margin: 0;
+  max-width: 15ch;
+  text-wrap: balance;
+}
+.category-topic p { color: #424851; font-size: clamp(16px, 1.2vw, 20px); line-height: 1.7; margin: 0 0 1.3em; max-width: 50ch; }
+.category-topic p a { text-decoration: underline; text-underline-offset: .2em; }
+.category-topic[data-selected=true] > span, .category-topic a:hover { color: #79521c; }
+.category-topic[data-selected=true] h2::after { content: ''; display: block; width: 1em; margin-top: .35em; border-bottom: 3px solid var(--gold); }
+.category-footer { display: flex; flex-wrap: wrap; gap: 22px 4vw; padding: 48px 8vw; }
+.category-footer a:last-child { margin-left: auto; }
+.category-footer a:hover { color: var(--gold); }
+@media (max-width: 800px) {
+  .category-banner p { max-width: 100%; text-shadow: 0 1px 6px #000; }
+  .category-topic { grid-template-columns: auto 1fr; gap: 20px 16px; padding: 40px 0; }
+  .category-topic div { grid-column: 1 / -1; }
+  .category-topic .text-link { gap: 16px; }
+  .category-footer { font-size: 14px; }
+}

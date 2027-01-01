@@ -1,9 +1,14 @@
 import { useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
-import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
+import { brushStroke } from './roofBrush';
 import { roofStrokes, roofViewBox } from '../data/roofSketch';
 
-gsap.registerPlugin(DrawSVGPlugin);
+const strokesWithPaint = roofStrokes.map((stroke, i) => ({
+  ...stroke, ...brushStroke(stroke.d, i),
+}));
+const visible = 'inset(-4px 0% -4px 0%) fill-box';
+const hiddenLeft = 'inset(-4px 100% -4px 0%) fill-box';
+const hiddenRight = 'inset(-4px 0% -4px 100%) fill-box';
 
 const CROWN_X = 682;
 const CROWN_Y = 760;
@@ -70,10 +75,8 @@ export default function RoofTrace({ reducedMotion = false, style }) {
     const root = svg.current;
     if (!root) return undefined;
 
-    const paths = root.querySelectorAll('.trace-line');
     const ctx = gsap.context(() => {
       if (reducedMotion) {
-        gsap.set(paths, { drawSVG: '100%' });
         gsap.set(root, { opacity: 0.7 });
         return;
       }
@@ -84,18 +87,17 @@ export default function RoofTrace({ reducedMotion = false, style }) {
       const leanA = strokes.filter((stroke) => stroke.family === 'a');
       const leanB = strokes.filter((stroke) => stroke.family === 'b');
 
-      gsap.set(paths, { drawSVG: '0%' });
       gsap.set(root, { opacity: 0 });
 
-      const timeline = gsap.timeline();
+      const timeline = gsap.timeline().timeScale(0.68);
       timeline.to(root, { opacity: 1, duration: 0.45, ease: 'power1.out' }, 0);
 
       byDistance(ribs).forEach((stroke, index, list) => {
         const spread = list.length > 1 ? (index / (list.length - 1)) * 0.95 : 0;
-        timeline.fromTo(stroke.el, { drawSVG: '50% 50%' }, {
-          drawSVG: '0% 100%',
+        timeline.fromTo(stroke.el, { clipPath: 'inset(-4px 50% -4px 50%) fill-box' }, {
+          clipPath: visible,
           duration: 0.85,
-          ease: 'power2.out',
+          ease: 'sine.inOut',
         }, 0.08 + spread);
       });
 
@@ -107,9 +109,9 @@ export default function RoofTrace({ reducedMotion = false, style }) {
             const lowFirst = stroke.along1 <= stroke.along2;
             const reverse = lowFirst === thread.reverse;
             timeline.fromTo(stroke.el, {
-              drawSVG: reverse ? '100% 100%' : '0%',
+              clipPath: reverse ? hiddenRight : hiddenLeft,
             }, {
-              drawSVG: reverse ? '0% 100%' : '100%',
+              clipPath: visible,
               duration: 0.62,
               ease: 'sine.inOut',
             }, at + threadIndex * 0.042 + segIndex * 0.07);
@@ -123,15 +125,15 @@ export default function RoofTrace({ reducedMotion = false, style }) {
       byDistance(rays).reverse().forEach((stroke, index) => {
         const fromTop = stroke.y2 < stroke.y1;
         timeline.fromTo(stroke.el, {
-          drawSVG: fromTop ? '100% 100%' : '0%',
+          clipPath: fromTop ? hiddenRight : hiddenLeft,
         }, {
-          drawSVG: fromTop ? '0% 100%' : '100%',
+          clipPath: visible,
           duration: 0.7,
           ease: 'power2.inOut',
         }, 1.25 + index * 0.04);
       });
 
-      timeline.to(root, { opacity: 0.84, duration: 0.7, ease: 'power1.inOut' }, 2.45);
+      timeline.to(root, { opacity: 0.92, duration: 0.7, ease: 'power1.inOut' }, 2.45);
     }, root);
 
     return () => ctx.revert();
@@ -146,8 +148,13 @@ export default function RoofTrace({ reducedMotion = false, style }) {
       preserveAspectRatio="none"
       aria-hidden="true"
     >
-      {roofStrokes.map((stroke) => (
-        <path key={stroke.id} id={stroke.id} className="trace-line" d={stroke.d} />
+      {strokesWithPaint.map(({ id, transform, paint, bristles }) => (
+        <g key={id} transform={transform}>
+          <g id={id} className="trace-line">
+            <path d={paint} />
+            <path className="trace-bristles" d={bristles} />
+          </g>
+        </g>
       ))}
     </svg>
   );
