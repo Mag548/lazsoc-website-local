@@ -84,7 +84,7 @@
 .we-grid a:first-child, .we-grid a:last-child { grid-column: span 7; }
 .we-grid a:nth-child(2) { margin-top: 6vw; }
 .we-grid a:nth-child(3) { margin-top: -6vw; }
-.we-grid a > div { height: 30vw; overflow: hidden; }
+.we-grid a > div { height: 30vw; overflow: hidden; border-radius: clamp(18px, 2vw, 40px); }
 .we-grid a:nth-child(2) > div, .we-grid a:nth-child(3) > div { height: 36vw; }
 .we-grid img { transition: transform .65s; }
 .we-grid strong { margin-top: 18px; display: flex; }

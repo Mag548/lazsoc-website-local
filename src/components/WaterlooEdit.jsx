@@ -188,7 +188,12 @@ export default function WaterlooEdit() {
         </Heading>
         <div className="we-grid">
           {photos.city.map(place => <a key={place.name} href={maps(place.name)} target="_blank" rel="noreferrer">
-            <div><img loading="lazy" alt="" src={imagePath(place.image)} /></div>
+            <div>
+              <img loading="lazy" alt="" src={imagePath(place.image + '-3840.webp')}
+                srcSet={[800, 1600, 3840].map(width =>
+                  `${imagePath(place.image)}-${width}.webp ${width}w`).join(', ')}
+                sizes="(max-width: 700px) 110vw, 64vw" />
+            </div>
             <strong>{place.name}<Arrow /></strong>
             <p>{place.caption}</p>
           </a>)}
@@ -211,8 +216,13 @@ export default function WaterlooEdit() {
       </section>
       <aside className="we-credits section-padding">
         <a href="https://commons.wikimedia.org/wiki/File:Uptown_Waterloo_Ontario.JPG">Uptown Waterloo by Giligone</a>
-        {' · '}<a href="https://commons.wikimedia.org/wiki/File:Latte_with_winged_tulip_art.jpg">Latte art by Maxstein5</a>
-        {' · '}<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> (cropped for layout)
+        {' '}(<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>)
+        {' · '}<a href="https://commons.wikimedia.org/wiki/File:Athena_Lam_2016_(Unsplash).jpg">Latte art by Athena Lam</a>
+        {' '}(<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>)<br />
+        <a href="https://commons.wikimedia.org/wiki/File:Silver_Lake_-_Waterloo,_Ontario_2019-10-11_(01).jpg">Silver Lake by Ryan Hodnett</a>
+        {' · '}<a href="https://commons.wikimedia.org/wiki/File:Spur_Line_Trail_near_Ferdinand.jpg">Spur Line Trail by Julius177</a>
+        {' · '}<a href="https://commons.wikimedia.org/wiki/File:St_Jacobs_Farmers_Market_2021.jpg">St. Jacobs Farmers’ Market by Sylvia Fox McCarthy Bevan</a>
+        {' '}(<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>). Photos resized and cropped for layout.
       </aside>
     </main>
   );
