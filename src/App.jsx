@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
+import { sections, sectionPath } from './data/navigation';
+import CategoryPage from './components/CategoryPage';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import FallingLeaf from './components/FallingLeaf';
@@ -42,7 +44,7 @@ function Intro({ reducedMotion }) {
         <Reveal className="intro__aside" delay={0.12} reducedMotion={reducedMotion}>
           <div className="intro__number">01<span>/04</span></div>
           <p>We’re the Lazaridis Students’ Society. A community of students creating experiences, connections, and opportunities beyond the classroom.</p>
-          <a className="text-link" href="https://lazsoc.ca/about/team" target="_blank" rel="noreferrer">Get to know LazSoc <span>↗</span></a>
+          <a className="text-link" href="/about/">Get to know LazSoc <span>↗</span></a>
         </Reveal>
       </div>
       <div className="intro__bottom"><span>THIS IS YOUR COMMUNITY.</span><span>THIS IS YOUR MOMENT.</span></div>
@@ -84,7 +86,7 @@ function Shop({ reducedMotion }) {
         <Reveal reducedMotion={reducedMotion}><h2>Take a piece<br />of <em>Laz</em><span className="asterisk">✳</span></h2></Reveal>
         <Reveal className="intro__aside" delay={0.12} reducedMotion={reducedMotion}>
           <p>Merch and event tickets are released through the Lazaridis Students’ Society.</p>
-          <a className="text-link" href="https://lazsoc.ca/" target="_blank" rel="noreferrer">Visit LazSoc <span>↗</span></a>
+          <a className="text-link" href="/shop/">Explore the shop <span>↗</span></a>
         </Reveal>
       </div>
     </section>
@@ -92,13 +94,22 @@ function Shop({ reducedMotion }) {
 }
 
 function Resources({ reducedMotion }) {
+  const resources = sections.find(page => page.id === 'resources');
   return (
     <section className="community section-padding" id="resources">
       <div className="community__top"><span className="section-kicker">RESOURCES</span><span>FOR LAZARIDIS STUDENTS.</span></div>
       <Reveal reducedMotion={reducedMotion}><h2>What you need,<br /><em>when you need it.</em></h2></Reveal>
       <Reveal reducedMotion={reducedMotion}>
-        <p className="resource-note">Guides, forms, and contacts live with LazSoc. Use the society site for the current material.</p>
-        <a className="text-link" href="https://lazsoc.ca/" target="_blank" rel="noreferrer">Open resources <span>↗</span></a>
+        <div className="resource-links">
+          {resources.links.map(link => (
+            <a key={link.id} href={sectionPath(resources, link)}>{link.label} <span aria-hidden="true">↗</span></a>
+          ))}
+        </div>
+        <p className="resource-note">
+          Need a ticket refund? Complete the <a href="https://forms.gle/1BRV9Xfv7d3C57Gr8">refund form</a> and
+          email <a href="mailto:info@lazsoc.ca">info@lazsoc.ca</a> to confirm.
+          LazSoc generally cannot issue refunds within 24 hours of an event unless it’s cancelled.
+        </p>
       </Reveal>
     </section>
   );
@@ -111,7 +122,7 @@ function Finale({ reducedMotion }) {
         <div className="finale__top"><span className="section-kicker section-kicker--light">04 / YOUR NEXT CHAPTER</span><span>THE LAZARIDIS STUDENTS' SOCIETY</span></div>
         <Reveal reducedMotion={reducedMotion}>
           <div className="finale__headline">Your story<br /><em>starts here<span>.</span></em></div>
-          <a className="finale__button" href="https://lazsoc.ca/" target="_blank" rel="noreferrer">Explore LazSoc <span>↗</span></a>
+          <a className="finale__button" href="/get-involved/">Get involved <span>↗</span></a>
         </Reveal>
       </div>
       <div className="finale__bottom"><span>© {new Date().getFullYear()} LAZSOC · CONCEPT PROTOTYPE</span><a href="#top">BACK TO TOP ↑</a><span>DESIGNED TO MOVE YOU.</span></div>
@@ -119,7 +130,7 @@ function Finale({ reducedMotion }) {
   );
 }
 
-export default function App() {
+function Home() {
   const reducedMotion = useReducedMotion();
   useSmoothScroll(reducedMotion);
   return (
@@ -135,6 +146,18 @@ export default function App() {
         <Resources reducedMotion={reducedMotion} />
       </main>
       <Finale reducedMotion={reducedMotion} />
+    </>
+  );
+}
+
+export default function App() {
+  const slug = window.location.pathname.split('/')[1];
+  const current = sections.find(page => page.id === slug);
+  if (!current) return <Home />;
+  return (
+    <>
+      <Header current={current} />
+      <CategoryPage page={current} />
     </>
   );
 }

@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import NeonText from './NeonText';
 import RoofTrace from './RoofTrace';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -91,7 +92,33 @@ export default function Hero({ reducedMotion }) {
         <div className="hero__line hero__line--right" />
         <div className="hero__content" ref={lead}>
           <div className="hero__eyebrow"><span className="eyebrow-line" /> THE LAZARIDIS STUDENTS' SOCIETY</div>
-          <h1><span className="hero__line-text"><span className="hero-word">welcome to</span></span><span className="hero__line-text"><span className="hero-word hero-word--italics">lazsoc</span></span></h1>
+          <h1>
+            <span className="hero__line-text"><span className="hero-word">welcome to</span></span>
+            <span className="hero__line-text hero__line-text--sign">
+              <span className="hero-word hero-word--italics">
+                {reducedMotion ? 'lazsoc' : (
+                  <NeonText
+                    text="lazsoc"
+                    fontFamily="Georgia, Times, serif"
+                    fontStyle="italic"
+                    fontUrl=""
+                    colors="#ffbd57"
+                    tubes="lazsoc"
+                    thickness={0.074}
+                    core={0.8}
+                    scale={0.72}
+                    glow={0.74}
+                    grain={0.14}
+                    flicker={0}
+                    plasma={0}
+                    interactive={false}
+                    clickable={false}
+                    introDelay={0.85}
+                  />
+                )}
+              </span>
+            </span>
+          </h1>
           <div className="hero__intro" ref={kicker}><span>Built on ambition.</span><span>Powered by community.</span></div>
         </div>
         <div className="hero__scroll"><span>SCROLL TO EXPLORE</span><div className="hero__scroll-mark"><div /></div><span>01 — 04</span></div>
