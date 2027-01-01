@@ -95,6 +95,10 @@ export default function FallingLeaf({ reducedMotion }) {
     const node = leaf.current;
     const image = node.querySelector('img');
     const canvas = node.querySelector('canvas');
+    const detail = new Image();
+    detail.decoding = 'async';
+    detail.fetchPriority = 'low';
+    const original = image.src;
     let surface;
     let metrics = measure(node);
     const progress = { value: 0 };
@@ -117,6 +121,15 @@ export default function FallingLeaf({ reducedMotion }) {
     };
     const apply = () => {
       next = pose(progress.value, metrics);
+      // Load ahead of the zoom. The original surface stays in use throughout the fall.
+      if (progress.value > 0.6 && !detail.src) detail.src = '/media/laz-leaf-4k.webp';
+      const closeUp = progress.value > ZOOM_START && detail.complete && detail.naturalWidth > 0;
+      if (surface) {
+        surface.setDetail(closeUp ? detail : null, metrics.width * next.scale * window.devicePixelRatio);
+      } else {
+        const src = closeUp ? detail.src : original;
+        if (image.src !== src) image.src = src;
+      }
       draw(gsap.ticker.time);
       image.style.transform = surface ? '' : `perspective(500px) rotateX(${next.pitch}rad) rotateY(${next.bank}rad)`;
       gsap.set(node, {
@@ -148,6 +161,7 @@ export default function FallingLeaf({ reducedMotion }) {
       image.style.visibility = '';
       apply();
     };
+    detail.addEventListener('load', apply);
     canvas.addEventListener('webglcontextlost', lost);
     canvas.addEventListener('webglcontextrestored', init);
     if (image.complete && image.naturalWidth) init();
@@ -170,6 +184,7 @@ export default function FallingLeaf({ reducedMotion }) {
       });
     });
     return () => {
+      detail.removeEventListener('load', apply);
       image.removeEventListener('load', init);
       canvas.removeEventListener('webglcontextlost', lost);
       canvas.removeEventListener('webglcontextrestored', init);

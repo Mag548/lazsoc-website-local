@@ -34,7 +34,7 @@ void main() {
 }`;
 
 const fragment = `
-precision mediump float;
+precision highp float;
 uniform sampler2D artwork;
 varying vec2 tex;
 varying float light;
@@ -76,21 +76,46 @@ export function createLeafSurface(canvas, image) {
   const uv = gl.getAttribLocation(program, 'uv');
   gl.enableVertexAttribArray(uv);
   gl.vertexAttribPointer(uv, 2, gl.FLOAT, false, 0, 0);
-  const texture = gl.createTexture();
-  gl.bindTexture(gl.TEXTURE_2D, texture);
-  for (const axis of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) {
-    gl.texParameteri(gl.TEXTURE_2D, axis, gl.CLAMP_TO_EDGE);
+  function upload(source) {
+    const texture = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, texture);
+    for (const axis of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) {
+      gl.texParameteri(gl.TEXTURE_2D, axis, gl.CLAMP_TO_EDGE);
+    }
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
+    return texture;
   }
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+  const texture = upload(image);
+  const limit = Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE), gl.getParameter(gl.MAX_RENDERBUFFER_SIZE));
+  let detailTexture;
+  let usingDetail = false;
   const motion = gl.getUniformLocation(program, 'motion');
   return {
+    setDetail(detail, pixels) {
+      const enabled = !!detail && detail.naturalWidth <= limit;
+      if (enabled !== usingDetail) {
+        if (enabled && !detailTexture) detailTexture = upload(detail);
+        gl.bindTexture(gl.TEXTURE_2D, enabled ? detailTexture : texture);
+        usingDetail = enabled;
+      }
+      // Use stepped sizes to avoid reallocating on each frame. During zoom the
+      // blade fits inside the central square, so omit its transparent padding.
+      const size = enabled ? Math.min(limit, 4096, 2 ** Math.ceil(Math.log2(Math.max(1024, pixels)))) : 672;
+      if (size === canvas.width) return;
+      canvas.width = canvas.height = size;
+      const pad = enabled ? size / 4 : 0;
+      gl.viewport(-pad, -pad, size + 2 * pad, size + 2 * pad);
+      canvas.style.inset = enabled ? '0' : '-25%';
+      canvas.style.width = canvas.style.height = enabled ? '100%' : '150%';
+    },
     draw(bank, pitch, bend, twist) {
       gl.uniform4f(motion, bank, pitch, bend, twist);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       gl.drawArrays(gl.TRIANGLES, 0, points.length / 2);
     },
     dispose() {
+      if (detailTexture) gl.deleteTexture(detailTexture);
       gl.deleteTexture(texture);
       gl.deleteBuffer(buffer);
       gl.deleteProgram(program);

@@ -2,3 +2,8 @@ Place your original photographed atrium as laz-hero.jpg here.
 Place your optimized short campus video as laz-tour.mp4 here.
 Neither binary asset was available inside this code workspace.
 The demo uses local SVG fallback illustrations until they are supplied.
+
+laz-leaf-4k.webp — close-up material rendered from laz-leaf.png with relief
+derived from “Leaf texture (5)” by Geoff Gallice, CC BY 2.0.
+https://www.flickr.com/photos/dejeuxx/6360288923/
+https://creativecommons.org/licenses/by/2.0/
