@@ -36,7 +36,6 @@
   margin: .31em 0 .35em -.055em;
 }
 .we-hero em, .we-ending em { color: var(--gold-light); letter-spacing: -.065em; }
-.we-intro strong { font-size: clamp(19px,1.85vw,34px); letter-spacing: -.035em; }
 .we-intro p { max-width: 42ch; font-size: clamp(15px,1.13vw,21px); line-height: 1.6; margin-top: 10px; color: var(--cream); }
 .we-stamp { position: absolute; right: 8%; bottom: 12%; width: clamp(124px,12vw,218px); color: var(--gold-light); animation: we-spin 32s linear infinite; }
 @keyframes we-spin { to { transform: rotate(1turn); } }

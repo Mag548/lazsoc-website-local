@@ -33,7 +33,7 @@ function Stamp() {
 function Heading({ label, first, last, children }) {
   return <header className="we-heading">
     <div className="section-kicker">{label}</div>
-    <h2>{first} <em>{last}</em></h2>
+    <h2>{first}{last ? <> <em>{last}</em></> : null}</h2>
     <p>{children}</p>
   </header>;
 }
@@ -64,7 +64,7 @@ function FoodGuide() {
 
   return (
     <section className="we-food section-padding" id="we-0" tabIndex={-1}>
-      <Heading label="01 / THE FOOD GUIDE" first="Good food." last="Better company.">
+      <Heading label="01 / THE FOOD GUIDE" first="Our Recs">
         From meals between lectures to late-night cravings.
       </Heading>
       <div className="we-directory">
@@ -170,7 +170,6 @@ export default function WaterlooEdit() {
         <div className="we-intro">
           <div className="section-kicker section-kicker--light">THE WATERLOO EDIT</div>
           <h1>Beyond the<br /><em>classroom.</em></h1>
-          <strong>Eat. Explore. Experience Waterloo.</strong>
           <p>{waterloo.description}</p>
         </div>
         <Stamp />
