@@ -1,0 +1,3 @@
+.scroll-expand { position: relative; width: 100%; }
+.scroll-expand__frame { overflow: hidden; }
+.scroll-expand__frame img { transform-origin: center; }

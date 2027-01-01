@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { clubs } from '../data/clubs';
 import { links, photos, previews, store, gallery, partners, questions, payments } from '../data/homepage';
 import Reveal from './Reveal';
+import ScrollExpand from './ScrollExpand';
 import './HomeSections.css';
 
 const number = i => String(i + 1).padStart(2, '0');
@@ -20,6 +21,35 @@ function Link({ href, children }) {
   return <a className="home-link" href={href}>{children} <Arrow /></a>;
 }
 
+function TeamPortrait({ reducedMotion }) {
+  const viewer = useRef(null);
+  const detail = useRef(null);
+  function enlarge() {
+    viewer.current.showModal();
+    const panel = detail.current;
+    panel.scrollLeft = (panel.scrollWidth - panel.clientWidth) / 2;
+    panel.scrollTop = (panel.scrollHeight - panel.clientHeight) / 2;
+  }
+  return (
+    <figure className="home-team">
+      <ScrollExpand enabled={!reducedMotion}>
+        <button type="button" className="team-open" aria-haspopup="dialog"
+          aria-label="Enlarge the LazSoc executive team portrait" onClick={enlarge}>
+          <Photo name="team" sizes="(max-width: 700px) 87vw, 86vw" />
+        </button>
+      </ScrollExpand>
+      <figcaption>LazSoc executive team <span>Waterloo, ON</span></figcaption>
+      <dialog className="team-viewer" ref={viewer} aria-label="LazSoc executive team" data-lenis-prevent
+        onClick={event => { if (event.target === viewer.current) viewer.current.close(); }}>
+        <form method="dialog"><span>Swipe to explore the photo</span><button aria-label="Close team portrait">×</button></form>
+        <div ref={detail} className="team-detail" tabIndex={0}>
+          <Photo name="team" sizes="(max-width: 1000px) 1050px, 100vw" />
+        </div>
+      </dialog>
+    </figure>
+  );
+}
+
 export function About({ reducedMotion }) {
   const root = useRef(null);
   const count = useRef(null);
@@ -28,10 +58,6 @@ export function About({ reducedMotion }) {
     document.fonts.ready.then(() => { if (active) ScrollTrigger.refresh(); });
     const context = gsap.context(() => {
       if (reducedMotion) return;
-      gsap.from('.home-team', {
-        clipPath: 'inset(0 0 90% 0)', duration: 1.05, ease: 'power3.out',
-        scrollTrigger: { trigger: root.current, start: 'top 78%', once: true },
-      });
       gsap.from(count.current, {
         innerText: 0, snap: { innerText: 1 }, duration: 1.2, ease: 'power2.out',
         scrollTrigger: { trigger: count.current, start: 'top 95%', once: true },
@@ -42,19 +68,16 @@ export function About({ reducedMotion }) {
 
   return (
     <section className="home-part home-about" id="about" ref={root} tabIndex={-1}>
+      <TeamPortrait reducedMotion={reducedMotion} />
       <div>
         <div className="home-index">01 / Who we are</div>
         <Reveal reducedMotion={reducedMotion}><h2>Built by students.<br /><em>For students.</em></h2></Reveal>
-        <Reveal reducedMotion={reducedMotion} delay={0.12}>
+      </div>
+      <Reveal reducedMotion={reducedMotion} delay={0.12}>
           <p>The Lazaridis Students’ Society is the student-led governing body of the Lazaridis School of Business and Economics.</p>
           <p>We represent Lazaridis students and bring them together through events, initiatives and resources that support their personal and professional growth.</p>
           <Link href={links.team}>Meet LazSoc</Link>
-        </Reveal>
-      </div>
-      <figure className="home-team">
-        <Photo name="team" />
-        <figcaption>LazSoc executive team <span>Waterloo, ON</span></figcaption>
-      </figure>
+      </Reveal>
       <div className="home-stat">
         <strong ref={count} aria-hidden="true">{clubs.length}</strong>
         <span><span className="home-sr">{clubs.length} </span>Clubs and associations</span>

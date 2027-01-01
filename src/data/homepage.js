@@ -31,7 +31,7 @@ const descriptions = {
 export const photos = Object.fromEntries(Object.entries(descriptions).map(([key, alt]) => {
   const path = '/media/home/' + key;
   return [key, { alt, src: path + '.webp', srcSet: path + '-sm.webp 600w, ' + path + '.webp ' +
-    ({ team: 1750, hall: 1296, events: 1750 }[key] || 1050) + 'w' }];
+    ({ team: 1750, hall: 1296, events: 1750 }[key] || 1050) + 'w' + (key === 'team' ? ', ' + path + '-large.webp 3200w' : '') }];
 }));
 
 export const previews = [

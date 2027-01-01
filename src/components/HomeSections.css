@@ -43,14 +43,42 @@
 .home-sr { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
 .home-about, .home-questions { display: grid; grid-template-columns: 1fr 1.2fr; gap: 5vw; align-items: center; }
 .home-about h2 { font-size: clamp(38px, 4.55vw, 96px); }
-.home-team img { aspect-ratio: 1.5; }
+/* Let the leaf pass behind the group so it never masks a face. */
+.home-team { grid-column: 1/-1; position: relative; z-index: 41; width: 100%; min-width: 0; }
+.home-team img { aspect-ratio: 3/2; object-fit: contain; }
+.home-team button { border: 0; padding: 0; color: white; background: transparent; }
+.team-open { display: block; width: 100%; cursor: zoom-in; position: relative; }
+.team-open::after, .team-viewer button {
+  display: grid;
+  place-items: center;
+  background: #151323de;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font: 26px/1 Arial, sans-serif;
+}
+.team-open::after { content: '+'; position: absolute; bottom: 2%; right: 1.5%; }
+.team-open:hover::after { background: var(--violet); }
+.home-team .scroll-expand:has(:focus-visible) { outline: 3px solid var(--violet); outline-offset: 4px; }
+.team-viewer { padding: 0; background: transparent; border: 0; color: white; max-width: 96vw; max-height: 96dvh; }
+.team-viewer::backdrop { background: #090e15f5; }
+.team-viewer form { display: flex; justify-content: flex-end; margin-bottom: 6px; }
+.team-viewer form span { display: none; }
+@media (max-width: 1093px) {
+  .team-viewer form span { display: block; align-self: center; margin-right: auto; font-size: 14px; }
+}
+.team-viewer button { background: var(--violet); cursor: pointer; }
+.team-detail { overflow: auto; max-height: calc(96dvh - 54px); overscroll-behavior: contain; }
+.team-detail img { width: max(1050px, 96vw); max-width: none; }
+body:has(.team-viewer[open]) { overflow: hidden; }
+.home-about > div > p:first-child { margin-top: 0; }
 .home-part figcaption { display: flex; justify-content: space-between; padding-top: 16px; letter-spacing: .08em; }
 .home-stat, .home-more, .home-partners { display: flex; align-items: center; gap: var(--gap); }
 .home-stat { grid-column: 1/-1; border-top: 1px solid #25183845; padding-top: 2.5vw; }
 .home-stat strong { font: 600 clamp(74px, 8vw, 160px)/1 Manrope,sans-serif; letter-spacing: -.08em; min-width: 1.2em; }
 .home-stat > span { font-size: clamp(22px, 2.2vw, 46px); letter-spacing: -.05em; }
 .home-stat a, .home-more a { margin: 0 0 0 auto; }
-.home-about { padding-bottom: clamp(36px, 4vw, 84px); }
+.home-about { padding-top: clamp(22px, 3.5vw, 70px); padding-bottom: clamp(36px, 4vw, 84px); }
 .home-discovery, .home-close, .home-footer { background: var(--plum); color: var(--paper); }
 .home-discovery :is(em,.home-index,.home-link), .home-close :is(em,.home-index,.home-link) { color: var(--gold-light); }
 .home-discovery > p, .home-life > p { max-width: 57ch; }
@@ -217,6 +245,7 @@
   .home-part:not(.home-footer) h2 { font-size: clamp(36px, 9.2vw, 60px); }
   .home-index { font-size: 9px; letter-spacing: .11em; gap: 9px; }
   .home-index::before { width: 22px; }
+  .team-open::after { width: 32px; height: 32px; font-size: 20px; }
   .home-stat, .home-more { flex-wrap: wrap; padding-top: 24px; gap: 12px; }
   .home-stat > span { width: 46%; line-height: 1.12; }
   .home-more { margin-top: 24px; }
