@@ -1,6 +1,6 @@
 # LazSoc — cinematic website concept
 
-A working **React 19 + Vite + GSAP + Lenis** prototype of a one-page LazSoc site. Scroll drives the page: the Lazaridis Hall roof is drawn over a real photograph, a maple leaf falls through a pinned hero, and a film chapter seeks campus footage from scroll position. There is no backend, router, or CMS. This is a concept prototype, not an approved official LazSoc deployment.
+LazSoc is a React 19 and Vite frontend. GSAP animates the roof, team portrait and falling leaf. The homepage uses native scrolling. This prototype has no integrated backend or CMS.
 
 Repository: https://github.com/Mag548/lazsoc-website
 
@@ -25,11 +25,11 @@ npm run preview  # serve that build locally
 ## What works now
 
 - Hero photo at `public/media/laz-hero.jpg`. If that file fails to load, the page falls back to `public/media/hero-fallback.svg`.
-- Roof drawing: SVG paths in `src/data/roofSketch.js` are drawn on load with GSAP DrawSVG, aligned to the photograph and positioned with the same cover crop as the image.
+- Roof drawing: SVG paths in `src/data/roofSketch.js` are drawn on load with GSAP clip-path animation, aligned to the photograph and positioned with the same cover crop as the image.
 - Scroll-driven leaf: `public/media/laz-leaf.png` drifts, rotates, and scales with scroll, and reverses when scrolling back up. It is hidden when reduced motion is on.
-- Pinned hero and film chapters. The film seeks `public/media/laz-tour.mp4` from scroll progress. That video is not in the repo yet; without it, a designed still stays in place. Nothing autoplays.
-- Editorial sections: About, Get involved, Shop, and Resources, plus a closing invitation that links to [lazsoc.ca](https://lazsoc.ca/).
-- Desktop wheel smoothing with one Lenis instance, synced to the GSAP ticker. Lenis is off below 768px and when `prefers-reduced-motion` is set.
+- The hero and film scroll naturally. The film seeks `public/media/laz-tour.mp4` as the page scrolls. Until the video is supplied, the atrium photo appears instead.
+- About, Get Involved, Shop and Resources have dedicated URLs. The club directory and Waterloo guide also have direct entry points.
+- The Waterloo guide uses Lenis on desktop when reduced motion is off.
 - Semantic markup, a keyboard-reachable nav, and a mobile menu.
 
 ## Add the campus film
@@ -46,20 +46,20 @@ A walkthrough from the glass ceiling into the atrium, or a short campus montage,
 
 ```text
 src/
-  App.jsx                      Page sections and Lenis setup
+  App.jsx                      Page selection and homepage composition
   main.jsx                     React entry
   styles.css                   Layout, type, and responsive rules
   data/roofSketch.js           Roof paths traced to the hero photo
   components/
     Header.jsx                 Nav and mobile menu
-    Hero.jsx                   Pinned hero and photo crop
+    Hero.jsx                   Homepage hero and photo crop
     RoofTrace.jsx              SVG roof draw on load
     FallingLeaf.jsx            Scroll-scrubbed leaf
-    MapleLeaf.jsx              Unused vector leaf
+    HomeSections.jsx           Team, clubs, shop, gallery, FAQs and footer
     FilmChapter.jsx            Scroll-scrubbed video and still fallback
     Reveal.jsx                 Section entrance motion
 public/
-  favicon.svg
+  favicon.png
   media/
     laz-hero.jpg               Hero photograph
     laz-leaf.png               Falling leaf
@@ -71,7 +71,7 @@ docs/
   CODEX_PROMPTS.md             Follow-up build prompts
 ```
 
-Stack details: plain CSS (no UI library), JavaScript rather than TypeScript, GSAP ScrollTrigger for pins and scrubbing, and DrawSVG for the roof. `motion` is installed and unused. Fonts are Manrope and DM Sans from Google Fonts. The wordmark and leaf are concept marks.
+The site uses JavaScript, plain CSS, GSAP ScrollTrigger and WebGL with fallbacks. Fonts are Manrope and DM Sans from Google Fonts.
 
 ## Still to do
 
