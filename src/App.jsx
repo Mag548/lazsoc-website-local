@@ -1,4 +1,4 @@
-import { useReducedMotion, useSmoothScroll } from './useMotion';
+import { useReducedMotion } from './useMotion';
 import ClubDirectory from './components/ClubDirectory';
 import { sections, clubDirectory, pagePath } from './data/navigation';
 import CategoryPage from './components/CategoryPage';
@@ -11,14 +11,13 @@ import { About, Discovery, Store, Life, Partners, Questions, Finale } from './co
 
 function Home() {
   const reducedMotion = useReducedMotion();
-  const lenis = useSmoothScroll(reducedMotion);
   return (
     <>
       <Header />
       <FallingLeaf reducedMotion={reducedMotion} />
-      {!reducedMotion && <LeafPlayback lenis={lenis} />}
+      {!reducedMotion && <LeafPlayback />}
       <main>
-        <Hero reducedMotion={reducedMotion} lenis={lenis} />
+        <Hero reducedMotion={reducedMotion} />
         <About reducedMotion={reducedMotion} />
         <Discovery reducedMotion={reducedMotion} />
         <FilmChapter reducedMotion={reducedMotion} />

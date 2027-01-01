@@ -22,7 +22,7 @@ function coverFrame(width, height) {
   };
 }
 
-export default function Hero({ reducedMotion, lenis }) {
+export default function Hero({ reducedMotion }) {
   const root = useRef(null);
   const photo = useRef(null);
   const lead = useRef(null);
@@ -77,8 +77,7 @@ export default function Hero({ reducedMotion, lenis }) {
     event.preventDefault();
     const target = document.getElementById('about');
     target.focus({ preventScroll: true });
-    if (lenis.current) lenis.current.scrollTo(target);
-    else target.scrollIntoView({ behavior: reducedMotion ? 'instant' : 'smooth' });
+    target.scrollIntoView({ behavior: reducedMotion ? 'instant' : 'smooth' });
   }
 
   return (

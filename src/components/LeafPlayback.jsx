@@ -4,30 +4,48 @@ import gsap from 'gsap';
 const labels = { idle: 'Auto-scroll', playing: 'Pause', paused: 'Resume', ended: 'Replay' };
 const scrollKeys = ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ', 'Escape'];
 
-export default function LeafPlayback({ lenis }) {
+export default function LeafPlayback() {
   const [mode, setMode] = useState('idle');
   const button = useRef(null);
 
   useEffect(() => {
-    if (mode !== 'playing') {
-      const sync = () => {
-        const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
-        if (atEnd) setMode('ended');
-        else if (mode === 'ended') setMode('idle');
-        button.current.hidden = mode === 'idle' && window.scrollY > window.innerHeight && !atEnd;
-      };
+    // Measure only when the viewport or page changes, outside the frame loop.
+    let height, limit;
+    const sync = () => {
+      if (mode === 'playing') return;
+      const y = window.scrollY;
+      const atEnd = y >= limit - 1;
+      if (atEnd && mode !== 'ended') setMode('ended');
+      else if (!atEnd && mode === 'ended') setMode('idle');
+      const hidden = mode === 'idle' && y > height && !atEnd;
+      if (button.current.hidden !== hidden) button.current.hidden = hidden;
+    };
+    const measure = () => {
+      height = window.innerHeight;
+      limit = document.documentElement.scrollHeight - height;
       sync();
-      window.addEventListener('scroll', sync);
-      return () => window.removeEventListener('scroll', sync);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(document.body);
+    window.addEventListener('resize', measure);
+    const stopMeasuring = () => {
+      observer.disconnect();
+      window.removeEventListener('resize', measure);
+    };
+
+    if (mode !== 'playing') {
+      window.addEventListener('scroll', sync, { passive: true });
+      return () => {
+        stopMeasuring();
+        window.removeEventListener('scroll', sync);
+      };
     }
 
-    // Stop residual wheel momentum. Native scrolling drives the same leaf and film timelines.
-    lenis.current?.reset();
     let position = window.scrollY;
     const advance = (_, delta) => {
-      const limit = document.documentElement.scrollHeight - window.innerHeight;
       // Keep a fractional position for smooth movement on high refresh rate displays.
-      position += window.innerHeight * Math.min(delta, 64) / 1600;
+      position += height * Math.min(delta, 64) / 1600;
       window.scrollTo(0, Math.min(position, limit));
       if (position >= limit) setMode('ended');
     };
@@ -45,13 +63,14 @@ export default function LeafPlayback({ lenis }) {
     window.addEventListener('keydown', onKey);
     document.addEventListener('visibilitychange', pause);
     return () => {
+      stopMeasuring();
       gsap.ticker.remove(advance);
       window.removeEventListener('wheel', pause);
       window.removeEventListener('pointerdown', onPointer, true);
       window.removeEventListener('keydown', onKey);
       document.removeEventListener('visibilitychange', pause);
     };
-  }, [mode, lenis]);
+  }, [mode]);
 
   const toggle = () => {
     if (mode === 'ended') window.scrollTo(0, 0);
