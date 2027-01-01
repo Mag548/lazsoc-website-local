@@ -23,7 +23,7 @@ export default function CategoryPage({ page }) {
           <h1>{page.title}<em>.</em></h1>
           <p>{page.intro}</p>
         </header>
-        {page.links.map(({ id, label, body, source, action }, index) => (
+        {page.links.map(({ id, label, body, source, action, page: destination }, index) => (
           <section key={id} id={id} className="category-topic" data-selected={hash === `#${id}`} tabIndex={-1} aria-labelledby={id + '-title'}>
             <span aria-hidden="true">0{index + 1}</span>
             <h2 id={id + '-title'}>{label}</h2>
@@ -34,7 +34,7 @@ export default function CategoryPage({ page }) {
                   email <a href="mailto:info@lazsoc.ca">info@lazsoc.ca</a> to confirm your request.</p>
               )}
               {id === 'events' && <p>Before booking, review the <a href="/resources/#refund-policy">refund policy</a>.</p>}
-              <a className="text-link" href={`https://lazsoc.ca${source}`}>{action} <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 13 13 1M2 1h11v11" fill="none" stroke="currentColor" strokeWidth="1.6" /></svg></a>
+              <a className="text-link" href={destination ? pagePath(destination) : `https://lazsoc.ca${source}`}>{action} <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 13 13 1M2 1h11v11" fill="none" stroke="currentColor" strokeWidth="1.6" /></svg></a>
             </div>
           </section>
         ))}

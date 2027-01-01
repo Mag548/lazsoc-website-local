@@ -1,3 +1,5 @@
+export const clubDirectory = { id: 'get-involved/clubs', title: 'Club Directory' };
+
 export const sections = [
   {
     id: 'about', title: 'About',
@@ -15,7 +17,7 @@ export const sections = [
     id: 'get-involved', title: 'Get Involved',
     intro: 'Find a student group that shares your interests or apply to help run one.',
     links: [
-      { id: 'clubs-associations', label: 'Clubs and Associations', source: '/clubs-associations', action: 'Explore the club directory',
+      { id: 'clubs-associations', label: 'Clubs and Associations', page: clubDirectory, action: 'Explore the club directory',
         body: 'Browse the clubs and associations at Lazaridis. Compare what each group does, then reach out to the ones you’d like to join.' },
       { id: 'hiring', label: 'Hiring and FAQ', source: '/hiring-clubs', action: 'View hiring and FAQ',
         body: 'Looking for a role on a student team? Check the hiring page for openings and application instructions. Review the requirements and deadlines for each club before applying.' },
@@ -52,4 +54,4 @@ export const sections = [
 ];
 
 export const pagePath = page => `/${page.id}/`;
-export const sectionPath = (page, link) => `${pagePath(page)}#${link.id}`;
+export const sectionPath = (page, link) => link.page ? pagePath(link.page) : `${pagePath(page)}#${link.id}`;

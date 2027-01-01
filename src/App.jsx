@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
-import { sections, sectionPath } from './data/navigation';
+import ClubDirectory from './components/ClubDirectory';
+import { sections, sectionPath, clubDirectory, pagePath } from './data/navigation';
 import CategoryPage from './components/CategoryPage';
 import Header from './components/Header';
 import Hero from './components/Hero';
@@ -151,13 +152,14 @@ function Home() {
 }
 
 export default function App() {
+  const path = window.location.pathname.replace(/\/?(index\.html)?$/, '/');
   const slug = window.location.pathname.split('/')[1];
   const current = sections.find(page => page.id === slug);
   if (!current) return <Home />;
   return (
     <>
       <Header current={current} />
-      <CategoryPage page={current} />
+      {path === pagePath(clubDirectory) ? <ClubDirectory /> : <CategoryPage page={current} />}
     </>
   );
 }

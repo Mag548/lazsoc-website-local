@@ -1,5 +1,5 @@
 import { defineConfig } from 'vite';
-import { sections } from './src/data/navigation.js';
+import { sections, clubDirectory } from './src/data/navigation.js';
 import react from '@vitejs/plugin-react';
 
 export default defineConfig({
@@ -11,7 +11,7 @@ export default defineConfig({
       generateBundle(_, bundle) {
         // Give static hosts an entry point for each direct URL.
         const html = bundle['index.html'].source;
-        for (const page of sections) {
+        for (const page of [...sections, clubDirectory]) {
           this.emitFile({
             type: 'asset',
             fileName: page.id + '/index.html',
