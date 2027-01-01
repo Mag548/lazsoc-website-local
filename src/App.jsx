@@ -5,6 +5,7 @@ import CategoryPage from './components/CategoryPage';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import FallingLeaf from './components/FallingLeaf';
+import LeafPlayback from './components/LeafPlayback';
 import FilmChapter from './components/FilmChapter';
 import Reveal from './components/Reveal';
 
@@ -105,11 +106,12 @@ function Finale({ reducedMotion }) {
 
 function Home() {
   const reducedMotion = useReducedMotion();
-  useSmoothScroll(reducedMotion);
+  const lenis = useSmoothScroll(reducedMotion);
   return (
     <>
       <Header />
       <FallingLeaf reducedMotion={reducedMotion} />
+      {!reducedMotion && <LeafPlayback lenis={lenis} />}
       <main>
         <Hero reducedMotion={reducedMotion} />
         <Intro reducedMotion={reducedMotion} />

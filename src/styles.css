@@ -33,3 +33,34 @@
 .resource-links a { display: flex; justify-content: space-between; border-top: 1px solid #17192344; padding: 20px 0; font-size: 20px; }
 .resource-links a:hover { color: #916d34; }
 .resource-note a { text-decoration: underline; text-underline-offset: 3px; }
+
+.leaf-playback {
+  position: fixed;
+  z-index: 132;
+  right: 10vw;
+  bottom: max(48px, env(safe-area-inset-bottom));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 140px;
+  min-height: 45px;
+  padding: 0 18px;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  background: rgba(12, 16, 23, .9);
+  color: var(--cream);
+  font: 700 10px 'DM Sans', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  cursor: pointer;
+}
+.leaf-playback svg { color: var(--gold-light); }
+.leaf-playback:hover { background: var(--ink); border-color: var(--gold-light); }
+.leaf-playback[hidden], .menu-open .leaf-playback { display: none; }
+@media (max-width: 767px) {
+  .leaf-playback { bottom: max(25px, env(safe-area-inset-bottom)); right: 34px; min-width: 116px; padding: 0 10px; font-size: 9px; gap: 6px; }
+}
+@media (max-width: 365px) {
+  .hero__scroll span:first-child { display: none; }
+}
