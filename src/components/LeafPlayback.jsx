@@ -27,7 +27,7 @@ export default function LeafPlayback({ lenis }) {
     const advance = (_, delta) => {
       const limit = document.documentElement.scrollHeight - window.innerHeight;
       // Keep a fractional position for smooth movement on high refresh rate displays.
-      position += window.innerHeight * Math.min(delta, 64) / 3200;
+      position += window.innerHeight * Math.min(delta, 64) / 1600;
       window.scrollTo(0, Math.min(position, limit));
       if (position >= limit) setMode('ended');
     };
