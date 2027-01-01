@@ -16,7 +16,18 @@ main > section[id] { scroll-margin-top: var(--header-height); }
   justify-content: space-between;
   align-items: center;
 }
-.site-header .brand { min-width: 0; }
+.site-header .brand {
+  display: block;
+  padding: 5px 12px;
+  border-radius: 6px;
+  background: var(--nav-text);
+}
+.site-header .brand svg {
+  display: block;
+  height: calc(var(--header-height) - 24px);
+  width: auto;
+  overflow: hidden;
+}
 .site-header__nav {
   display: flex;
   align-items: center;
@@ -67,8 +78,6 @@ main > section[id] { scroll-margin-top: var(--header-height); }
 @media (max-width: 899px) {
   :root { --header-height: 72px; }
   .site-header { padding: 0 20px; }
-  .site-header .brand { font-size: 24px; }
-  .site-header .brand__symbol { width: 30px; height: 30px; }
   .menu-toggle { display: grid; place-content: center; gap: 6px; width: 44px; height: 44px; }
   .menu-toggle span { width: 26px; height: 2px; background: currentColor; }
   .menu-toggle[aria-expanded=true] span:first-child { transform: translateY(4px) rotate(45deg); }

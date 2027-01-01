@@ -5,11 +5,9 @@ import './Header.css';
 function Brand() {
   return (
     <a className="brand" href="/" aria-label="LazSoc home">
-      <svg className="brand__symbol" viewBox="0 0 44 44" aria-hidden="true">
-        <path d="M22 3 17 15 9 10l3 11-9 2 9 8-3 8 12-5 1 7 2-7 11 5-3-8 9-8-9-2 3-11-8 5Z" fill="currentColor" />
-        <path d="M22 22v20" stroke="#12141b" strokeWidth="1.5" />
+      <svg viewBox="138 338 806 399" aria-hidden="true">
+        <image href="/media/lazsoc-logo.png" width="1080" height="1080" />
       </svg>
-      <span>laz<span className="brand__accent">soc</span><small>STUDENTS' SOCIETY</small></span>
     </a>
   );
 }

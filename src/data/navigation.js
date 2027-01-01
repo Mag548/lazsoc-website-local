@@ -46,14 +46,10 @@ export const sections = [
     id: 'resources', title: 'Resources',
     intro: 'Find election information, society policies, student support and help with event refunds.',
     links: [
-      { id: 'election', label: 'Election Resources', source: '/resources/election', action: 'View election materials',
-        body: 'Planning to run or vote? Check the current election materials for eligibility, deadlines and instructions.' },
-      { id: 'policies', label: 'Policies', source: '/resources/policies', action: 'Read society policies',
-        body: 'Consult LazSoc’s official documents for the rules and procedures that guide the society and its student groups.' },
-      { id: 'student', label: 'Student Resources', source: '/resources/student', action: 'Browse student resources',
-        body: 'Explore the support services and tools LazSoc has gathered for Lazaridis students.' },
-      { id: 'refund-policy', label: 'Refund Policy', source: '/resources/refund-policy', action: 'Read the full refund policy',
-        body: 'Unless otherwise stated, tickets cannot be transferred or resold. LazSoc generally cannot refund tickets within 24 hours of an event unless the event is cancelled.' },
+      { id: 'election', label: 'Election Resources' },
+      { id: 'policies', label: 'Policies' },
+      { id: 'student', label: 'Student Resources' },
+      { id: 'refund-policy', label: 'Refund Policy' },
     ],
   },
 ];

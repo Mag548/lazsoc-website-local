@@ -35,7 +35,7 @@
   letter-spacing: -.085em;
   margin: .31em 0 .35em -.055em;
 }
-.we-hero em, .we-ending em { color: var(--gold-light); letter-spacing: -.065em; }
+.we-hero em { color: var(--gold-light); letter-spacing: -.065em; }
 .we-intro p { max-width: 42ch; font-size: clamp(15px,1.13vw,21px); line-height: 1.6; margin-top: 10px; color: var(--cream); }
 .we-stamp { position: absolute; right: 8%; bottom: 12%; width: clamp(124px,12vw,218px); color: var(--gold-light); animation: we-spin 32s linear infinite; }
 @keyframes we-spin { to { transform: rotate(1turn); } }
@@ -50,7 +50,7 @@
 .we-index .we-arrow, .we-grid .we-arrow { margin-left: auto; flex: none; }
 .we-index .we-arrow { transform: rotate(90deg); }
 .we-index button:hover, .we-place:hover, .we-grid a:hover { color: var(--brass); }
-.we-food, .we-explore, .we-ending { padding-block: clamp(80px, 8vw, 155px); }
+.we-food, .we-explore { padding-block: clamp(80px, 8vw, 155px); }
 .we-heading { margin-bottom: clamp(30px,4vw,72px); }
 .we-heading .section-kicker { color: var(--brass); }
 .we-heading h2 { font: 700 clamp(50px,6.4vw,126px)/1.05 Manrope,sans-serif; letter-spacing: -.08em; margin: .25em 0; text-wrap: balance; }
@@ -83,7 +83,7 @@
 .we-grid a:first-child, .we-grid a:last-child { grid-column: span 7; }
 .we-grid a:nth-child(2) { margin-top: 6vw; }
 .we-grid a:nth-child(3) { margin-top: -6vw; }
-.we-grid a > div { height: 30vw; overflow: hidden; }
+.we-grid a > div { height: 30vw; overflow: hidden; border-radius: clamp(18px, 2vw, 40px); }
 .we-grid a:nth-child(2) > div, .we-grid a:nth-child(3) > div { height: 36vw; }
 .we-grid img { transition: transform .65s; }
 .we-grid strong { margin-top: 18px; display: flex; }
@@ -113,10 +113,7 @@
   .we-strip img { max-height: 31vh; }
   .we-friends .we-heading h2 { font-size: min(6.4vw, 9vh); }
 }
-.we-ending, .we-credits { color: var(--cream); background: #111821; }
-.we-ending { font: 700 8.65vw/1.04 Manrope,sans-serif; letter-spacing: -.085em; }
-.we-ending > * { display: block; }
-.we-ending p { font: italic clamp(24px,3vw,58px) Georgia,serif; letter-spacing: -.04em; margin-top: 48px; }
+.we-credits { color: var(--cream); background: #111821; }
 .we-credits { padding-block: 24px; font-size: 12px; line-height: 1.7; color: #bbb9b4; }
 .we-credits a { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 900px) {
@@ -142,7 +139,6 @@
   .we-tabs { display: grid; grid-template-columns: repeat(2,1fr); gap: 0; padding-top: 6px; }
   .we-tabs button { padding: 12px 0; }
   .we-strip { gap: 7vw; }
-  .we-ending { font-size: 9vw; }
 }
 @media (prefers-reduced-motion:reduce) {
   .we-stamp, .we-place { animation: none; }

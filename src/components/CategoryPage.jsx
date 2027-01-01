@@ -1,4 +1,5 @@
 import { useLayoutEffect, useState } from 'react';
+import ResourcesPage from './ResourcesPage';
 import WaterlooEdit from './WaterlooEdit';
 import { pagePath, sections, waterloo } from '../data/navigation';
 import './CategoryPage.css';
@@ -32,7 +33,7 @@ export default function CategoryPage({ page }) {
 
   return (
     <>
-      {showEdit ? <WaterlooEdit /> : (
+      {showEdit ? <WaterlooEdit /> : page.id === 'resources' ? <ResourcesPage page={page} /> : (
       <main className="category" id="top">
         <header className="category-banner">
           <div className="section-kicker section-kicker--light">Lazaridis Students’ Society</div>
@@ -45,10 +46,6 @@ export default function CategoryPage({ page }) {
             <h2 id={id + '-title'}>{label}</h2>
             <div>
               <p>{body}</p>
-              {id === 'refund-policy' && (
-                <p>Complete the <a href="https://forms.gle/1BRV9Xfv7d3C57Gr8">refund form</a>, then
-                  email <a href="mailto:info@lazsoc.ca">info@lazsoc.ca</a> to confirm your request.</p>
-              )}
               {id === 'events' && <p>Before booking, review the <a href="/resources/#refund-policy">refund policy</a>.</p>}
               <a className="text-link" href={destination ? pagePath(destination) : source ? `https://lazsoc.ca${source}` : '#' + id}>{action} <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 13 13 1M2 1h11v11" fill="none" stroke="currentColor" strokeWidth="1.6" /></svg></a>
             </div>
