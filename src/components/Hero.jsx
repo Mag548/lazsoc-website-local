@@ -24,7 +24,6 @@ function coverFrame(width, height) {
 
 export default function Hero({ reducedMotion, lenis }) {
   const root = useRef(null);
-  const stage = useRef(null);
   const photo = useRef(null);
   const lead = useRef(null);
   const kicker = useRef(null);
@@ -59,23 +58,16 @@ export default function Hero({ reducedMotion, lenis }) {
         { yPercent: 0, opacity: 1, duration: 1.15, stagger: 0.14, ease: 'power4.out', delay: 0.72 }
       );
       gsap.fromTo(kicker.current, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, delay: 1.45 });
-      gsap.set(photo.current, { filter: 'brightness(1) saturate(1)' });
-      const journey = gsap.timeline({
+      gsap.to(photo.current, {
+        scale: 1.12,
+        ease: 'none',
         scrollTrigger: {
           trigger: root.current,
           start: 'top top',
-          end: '+=210%',
-          scrub: 0.85,
-          pin: stage.current,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
+          end: 'bottom top',
+          scrub: 0.4,
         },
       });
-      journey
-        .to(photo.current, { scale: 1.15, filter: 'brightness(.61) saturate(.70)', duration: 1 }, 0)
-        .to(lead.current, { yPercent: -12, opacity: 0.18, duration: 0.48 }, 0.26)
-        .to('.hero__scroll', { autoAlpha: 0, duration: 0.2 }, 0)
-        .to('.hero__handoff', { opacity: 1, y: 0, duration: 0.2 }, 0.75);
     }, root);
     return () => ctx.revert();
   }, [reducedMotion]);
@@ -91,7 +83,7 @@ export default function Hero({ reducedMotion, lenis }) {
 
   return (
     <section className="hero" id="top" ref={root} aria-label="LazSoc introduction">
-      <div className="hero__stage" ref={stage}>
+      <div className="hero__stage">
         <div className="hero__image-wrap" ref={photo}>
           <img className="hero__image" style={frame ?? undefined} src={images[imageIndex]} alt="Lazaridis Hall atrium and geometric glass ceiling" onError={() => setImageIndex((i) => Math.min(i + 1, images.length - 1))} />
           <div className="hero__image-shade" />
@@ -131,7 +123,6 @@ export default function Hero({ reducedMotion, lenis }) {
           <div className="hero__intro" ref={kicker}><span>Creating Canada’s best</span><span>business school community.</span></div>
         </div>
         <a className="hero__scroll" href="#about" onClick={discover} aria-label="Discover LazSoc"><span>DISCOVER LAZSOC</span><span className="hero__scroll-mark" aria-hidden="true"><i /></span></a>
-        <div className="hero__handoff" aria-hidden="true"><span>MORE THAN A DEGREE.</span><strong>A community.</strong></div>
         <span className="hero__photo-credit">LAZARIDIS HALL / WATERLOO, ON</span>
       </div>
     </section>
