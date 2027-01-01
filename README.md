@@ -6,8 +6,6 @@ This is the working redesign of [lazsoc.ca](https://lazsoc.ca/) for students at 
 
 [Run the site](#run-the-site) · [Find a page](#find-a-page) · [Edit content](#edit-content) · [Understand the animations](#understand-the-animations) · [Plan the launch](#plan-the-launch)
 
-For a meeting or executive handover, start with the [team guide](docs/team-brief.md). It includes a five-minute demo, backend options and questions for the Shopify administrator.
-
 ## Run the site
 
 Install [Git](https://git-scm.com/downloads) and [Node.js](https://nodejs.org/) 22 or a newer LTS version. Node includes npm, the tool that installs the project’s software. You’ll need GitHub access to this private repository.
@@ -47,7 +45,7 @@ Add the path to the end of your local address. For example, open [the club direc
 
 A link ending in `#` followed by a name jumps to a section. For example, `/resources/#refund-policy` opens the refund section directly.
 
-**Proposed navigation change** — About, Get Involved and Shop may become dropdown menus without separate landing pages. Resources would keep its page and section links. The three landing pages still work today. Before removing them, give every menu item a destination and update old bookmarks, homepage links and footer links. See the [migration plan](docs/team-brief.md#4-proposed-navigation-change).
+**Proposed navigation change** — About, Get Involved and Shop may become dropdown menus without separate landing pages. Resources would keep its page and section links. The three landing pages still work today. Before removing them, give every menu item a destination and update old bookmarks, homepage links and footer links.
 
 ## Edit content
 
@@ -137,7 +135,6 @@ There are no separate automated test or lint commands in [package.json](package.
 
 ## More project notes
 
-- [Team meeting guide](docs/team-brief.md) — demo script, technology choices, Shopify and responsibilities.
 - [Marketing checklist](docs/homepage-media.md) — image sizes, replacements and approvals.
 - [Media credits](public/media/ASSET_INSTRUCTIONS.txt) — leaf texture attribution and licence.
 - [Cleanup audit](docs/cleanup-audit.md) — historical findings recorded before the cleanup.

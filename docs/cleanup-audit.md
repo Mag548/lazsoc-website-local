@@ -21,7 +21,7 @@ Git listed 141 tracked files, including 37 under src and 94 under public. I chec
 - The README describes an older one-page prototype and homepage Lenis setup. Update the page map, native scrolling, current leaf and film behavior. Keep setup and encoding guidance.
 - `public/media/ASSET_INSTRUCTIONS.txt` says both binary assets were unavailable. The hero photo is present and the film is still missing. Move internal instructions into docs if desired, but retain the CC BY attribution and license link for the leaf texture in a publicly accessible credits location.
 - `docs/creative-plan.md` and `docs/CODEX_PROMPTS.md` are project guidance referenced by AGENTS.md. Archive only after updating those instructions.
-- The About, Get Involved and Shop templates remain active. Removing them now would break header, homepage, footer and hash links. See section 4 of the meeting guide.
+- The About, Get Involved and Shop templates remain active. Removing them now would break header, homepage, footer and hash links.
 
 ## What looks redundant but is useful
 
