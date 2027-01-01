@@ -14,25 +14,10 @@
 .club-heading button:hover { color: var(--gold); }
 .club-row {
   display: grid;
-  grid-template-columns: max(15vw, 158px) minmax(0,1fr);
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
   margin-bottom: var(--gap);
   background: #121928;
-  position: relative;
 }
-.club-label { justify-self: center; text-align: left; font-weight: 700; }
-.club-label h2 {
-  color: #121521;
-  background: var(--label);
-  margin: 0 0 .65em;
-  padding: .55em .85em;
-  border-radius: .5em;
-  font: 800 clamp(11px, .87vw, 21px)/1.1 Manrope,sans-serif;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-}
-.club-label button:hover { color: white; }
-.club-label button { display: block; padding: 6px 0; color: #adb7cd; font-size: clamp(12px, .9vw, 20px); }
 .club-rail {
   /* Leave room for lift inside the horizontal scroll viewport. */
   padding-block: calc(var(--gap) * .85);
@@ -41,7 +26,7 @@
   overflow-x: auto;
   scrollbar-width: none;
   overscroll-behavior-x: contain;
-  mask-image: linear-gradient(to right, transparent, black 12%, black 85%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
 }
 .club-set { display: flex; gap: var(--gap); padding-right: var(--gap); flex: none; }
 .club-set button { width: var(--size); border-radius: 9%; }
@@ -116,9 +101,6 @@ body:has(.club-detail[open]) { overflow: hidden; }
 @keyframes club-dim { from { opacity: 0; } }
 @media (max-width: 700px) {
   .club-heading { padding: 20px 5vw; }
-  .club-row { display: block; padding: 12px 0; }
-  .club-label { display: flex; align-items: center; gap: 12px; justify-self: start; margin: 0 5vw 12px; }
-  .club-label h2 { margin: 0; }
   .club-rail { mask-image: linear-gradient(to right, transparent, black 5%, black 94%, transparent); }
   .club-set { padding-left: 5vw; padding-right: 0; }
 }

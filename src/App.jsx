@@ -1,7 +1,4 @@
-import { useEffect, useState } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Lenis from 'lenis';
+import { useReducedMotion, useSmoothScroll } from './useMotion';
 import ClubDirectory from './components/ClubDirectory';
 import { sections, sectionPath, clubDirectory, pagePath } from './data/navigation';
 import CategoryPage from './components/CategoryPage';
@@ -10,31 +7,6 @@ import Hero from './components/Hero';
 import FallingLeaf from './components/FallingLeaf';
 import FilmChapter from './components/FilmChapter';
 import Reveal from './components/Reveal';
-
-gsap.registerPlugin(ScrollTrigger);
-
-function useReducedMotion() {
-  const [reduced, setReduced] = useState(() => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false);
-  useEffect(() => {
-    const query = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const onChange = () => setReduced(query.matches);
-    query.addEventListener('change', onChange);
-    return () => query.removeEventListener('change', onChange);
-  }, []);
-  return reduced;
-}
-
-function useSmoothScroll(disabled) {
-  useEffect(() => {
-    if (disabled || window.innerWidth < 768) return;
-    const lenis = new Lenis({ duration: 1.15, smoothWheel: true, wheelMultiplier: 0.9, touchMultiplier: 1 });
-    const update = (time) => lenis.raf(time * 1000);
-    lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add(update);
-    gsap.ticker.lagSmoothing(0);
-    return () => { gsap.ticker.remove(update); lenis.destroy(); };
-  }, [disabled]);
-}
 
 function Intro({ reducedMotion }) {
   return (

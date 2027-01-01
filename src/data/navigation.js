@@ -1,5 +1,10 @@
 export const clubDirectory = { id: 'get-involved/clubs', title: 'Club Directory' };
 
+export const waterloo = {
+  id: 'about/waterloo-favs', title: 'The Waterloo Edit',
+  description: 'A student-curated guide to the places, flavours and experiences that make Waterloo feel like home.',
+};
+
 export const sections = [
   {
     id: 'about', title: 'About',
@@ -7,7 +12,7 @@ export const sections = [
     links: [
       { id: 'team', label: 'The Team', source: '/about/team', action: 'Meet the team',
         body: 'LazSoc is run by students. Get to know the people who organize events, support clubs and represent the Lazaridis student community.' },
-      { id: 'waterloo-favs', label: 'Our Waterloo Favs', source: '/about/waterloo-favs', action: 'Browse local favourites',
+      { id: 'waterloo-favs', label: waterloo.title, action: 'Browse local favourites',
         body: 'Have a break between classes? Explore students’ favourite places around Waterloo and pick a spot for your next outing.' },
       { id: 'business-bytes', label: 'Business Bytes', source: '/about/business-bytes', action: 'Read the latest posts',
         body: 'Catch up on Business Bytes, LazSoc’s collection of posts for the Lazaridis community.' },

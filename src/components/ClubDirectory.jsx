@@ -1,6 +1,8 @@
 import { useLayoutEffect, useRef, useState } from 'react';
-import { clubRows } from '../data/clubs';
+import { clubs } from '../data/clubs';
 import './ClubDirectory.css';
+
+const clubRows = [clubs.slice(0, 8), clubs.slice(8, 16), clubs.slice(16)];
 
 function Poster({ club }) {
   const extension = club.id === 'LBER' ? 'jpg' : 'png';
@@ -25,12 +27,6 @@ function ClubRow({ row, index, paused, onSelect }) {
   const rail = useRef(null);
   const backwards = index === 1;
 
-  function advance() {
-    const el = rail.current;
-    const step = el.firstChild.getBoundingClientRect().width / row.clubs.length;
-    el.scrollBy({ left: backwards ? -step : step });
-  }
-
   useLayoutEffect(() => {
     const el = rail.current;
     let width, frame, previous, remainder = 0;
@@ -49,7 +45,7 @@ function ClubRow({ row, index, paused, onSelect }) {
         if (x < width * .5) x += width;
         if (x >= width * 1.5) x -= width;
         if (!paused && !el.parentElement.matches(':hover')) {
-          remainder += dt * width / row.clubs.length / [6900, 5800, 5200][index];
+          remainder += dt * width / row.length / [6900, 5800, 5200][index];
           x += Math.floor(remainder) * (backwards ? -1 : 1);
           remainder %= 1;
         }
@@ -65,17 +61,11 @@ function ClubRow({ row, index, paused, onSelect }) {
   }, [backwards, index, paused, row]);
 
   return (
-    <section className="club-row" style={{ '--label': row.color }} aria-label={row.title}>
-      <div className="club-label">
-        <h2>{row.title}</h2>
-        <button type="button" aria-label={`Show next club in ${row.title}`} onClick={advance}>
-          {backwards ? '→' : '←'} {row.clubs.length} Clubs
-        </button>
-      </div>
+    <div className="club-row">
       <div className="club-rail" ref={rail} tabIndex={-1}>
         {[-1, 0, 1].map(copy => (
           <div className="club-set" key={copy} aria-hidden={copy !== 0}>
-            {row.clubs.map(club => (
+            {row.map(club => (
               <button key={club.id} type="button" tabIndex={copy ? -1 : 0}
                 aria-haspopup="dialog"
                 onPointerMove={tiltCard}
@@ -92,7 +82,7 @@ function ClubRow({ row, index, paused, onSelect }) {
           </div>
         ))}
       </div>
-    </section>
+    </div>
   );
 }
 
@@ -116,7 +106,7 @@ export default function ClubDirectory() {
         </button>
       </div>
       {clubRows.map((row, index) => (
-        <ClubRow key={row.title} row={row} index={index} paused={paused || !!selected}
+        <ClubRow key={row[0].id} row={row} index={index} paused={paused || !!selected}
           onSelect={setSelected} />
       ))}
       <dialog ref={dialog} className="club-detail" aria-label={selected?.name}

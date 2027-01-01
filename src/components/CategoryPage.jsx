@@ -1,22 +1,38 @@
 import { useLayoutEffect, useState } from 'react';
-import { pagePath, sections } from '../data/navigation';
+import WaterlooEdit from './WaterlooEdit';
+import { pagePath, sections, waterloo } from '../data/navigation';
 import './CategoryPage.css';
 
 export default function CategoryPage({ page }) {
   const [hash, setHash] = useState(window.location.hash);
+  const showEdit = page.id === 'about' && (hash === '#waterloo-favs' ||
+    window.location.pathname.replace(/\/?(index\.html)?$/, '/') === pagePath(waterloo));
   useLayoutEffect(() => {
+    const update = () => {
+      // Keep the guide URL when the shared footer targets #top.
+      if (showEdit && window.location.hash === '#top') {
+        window.history.replaceState(window.history.state, '', hash || window.location.pathname);
+        window.scrollTo(0, 0);
+        return;
+      }
+      setHash(window.location.hash);
+    };
+    window.addEventListener('hashchange', update);
+    return () => window.removeEventListener('hashchange', update);
+  }, [hash, showEdit]);
+
+  useLayoutEffect(() => {
+    if (showEdit) return;
     document.title = `${page.title} | LazSoc`;
     // A direct link can arrive before React has mounted the target section.
     const target = document.getElementById(window.location.hash.slice(1));
     target?.scrollIntoView();
     target?.focus({ preventScroll: true });
-    const update = () => setHash(window.location.hash);
-    window.addEventListener('hashchange', update);
-    return () => window.removeEventListener('hashchange', update);
-  }, [page]);
+  }, [page, showEdit]);
 
   return (
     <>
+      {showEdit ? <WaterlooEdit /> : (
       <main className="category" id="top">
         <header className="category-banner">
           <div className="section-kicker section-kicker--light">Lazaridis Students’ Society</div>
@@ -34,11 +50,11 @@ export default function CategoryPage({ page }) {
                   email <a href="mailto:info@lazsoc.ca">info@lazsoc.ca</a> to confirm your request.</p>
               )}
               {id === 'events' && <p>Before booking, review the <a href="/resources/#refund-policy">refund policy</a>.</p>}
-              <a className="text-link" href={destination ? pagePath(destination) : `https://lazsoc.ca${source}`}>{action} <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 13 13 1M2 1h11v11" fill="none" stroke="currentColor" strokeWidth="1.6" /></svg></a>
+              <a className="text-link" href={destination ? pagePath(destination) : source ? `https://lazsoc.ca${source}` : '#' + id}>{action} <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 13 13 1M2 1h11v11" fill="none" stroke="currentColor" strokeWidth="1.6" /></svg></a>
             </div>
           </section>
         ))}
-      </main>
+      </main>)}
       <footer className="category-footer">
         <a href="/">Home</a>
         {sections.filter(other => other !== page).map(other => <a key={other.id} href={pagePath(other)}>{other.title}</a>)}

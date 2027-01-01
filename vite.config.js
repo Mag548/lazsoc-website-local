@@ -1,5 +1,5 @@
 import { defineConfig } from 'vite';
-import { sections, clubDirectory } from './src/data/navigation.js';
+import { sections, clubDirectory, waterloo } from './src/data/navigation.js';
 import react from '@vitejs/plugin-react';
 
 export default defineConfig({
@@ -11,11 +11,12 @@ export default defineConfig({
       generateBundle(_, bundle) {
         // Give static hosts an entry point for each direct URL.
         const html = bundle['index.html'].source;
-        for (const page of [...sections, clubDirectory]) {
+        for (const page of [...sections, clubDirectory, waterloo]) {
           this.emitFile({
             type: 'asset',
             fileName: page.id + '/index.html',
-            source: html.replace(/<title>.*?<\/title>/, '<title>' + page.title + ' | LazSoc</title>'),
+            source: (page.description ? html.replace(/<meta name="description"[^>]*>/, `<meta name="description" content="${page.description}">`) : html)
+              .replace(/<title>.*?<\/title>/, '<title>' + page.title + ' | LazSoc</title>'),
           });
         }
       },
